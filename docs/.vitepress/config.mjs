@@ -27,12 +27,7 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/introduction' },
       { text: 'Use Cases', link: '/usecases/' },
-      { text: 'Blog', link: '/blog/' },
-      {
-        text: 'GitHub',
-        link: 'https://github.com/thealanjason/showmehow',
-        target: '_blank'
-      }
+      { text: 'Blog', link: '/blog/' }
     ],
 
     sidebar: {
@@ -96,9 +91,8 @@ export default defineConfig({
       ]
     },
 
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/thealanjason/showmehow' }
-    ],
+    socialLinks: [],
+
 
     footer: {
       message: 'Released under the MIT License.',

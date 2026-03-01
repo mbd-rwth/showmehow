@@ -41,14 +41,14 @@
   --vp-c-text-2     : #6b627c;
   --vp-c-text-3     : #8a8299;
 
-  --vp-nav-bg-color        : rgba(255,253,255,0.96);
+  --vp-nav-bg-color        : #fffdfd;
   --vp-nav-screen-bg-color : #fffdfd;
   --vp-sidebar-bg-color    : #f8f1f5;
 
   --vp-code-bg    : #f4edf5;
   --vp-code-color : #7a629f;
-  --vp-code-block-bg    : #2a2436;
-  --vp-code-block-color : #f3eff8;
+  --vp-code-block-bg    : #f8f5fa;
+  --vp-code-block-color : #383a42;
 
   --vp-custom-block-tip-border    : #9d86c8;
   --vp-custom-block-tip-text      : #4f4266;
@@ -114,7 +114,7 @@
   --vp-c-text-2     : #d0c7de;
   --vp-c-text-3     : #a49ab8;
 
-  --vp-nav-bg-color        : rgba(23,21,28,0.96);
+  --vp-nav-bg-color        : #17151c;
   --vp-nav-screen-bg-color : #17151c;
   --vp-sidebar-bg-color    : #1c1824;
 
@@ -181,7 +181,15 @@
 
 /* ═══ NAV ══════════════════════════════════════════════════ */
 .VPNav {
-  border-bottom: 2px solid var(--vp-c-border) !important;
+  background-color: var(--vp-nav-bg-color) !important;
+}
+
+.VPNavBar .content {
+  justify-content: flex-start !important;
+}
+.VPNavBarSearch {
+  order: -1 !important;
+  margin-right: auto !important;
 }
 .VPNavBar .title {
   font-family: 'Outfit', sans-serif;
@@ -189,6 +197,7 @@
   font-size: 1.05rem;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1) !important;
+  order: -2 !important;
 }
 
 /* ═══ MBD BRAND STRIPE ═════════════════════════════════════ */
@@ -203,7 +212,7 @@
 }
 
 @media (min-width: 960px) {
-  .VPHero { padding-bottom: 48px !important; }
+  .VPHero { padding-bottom: 0 !important; }
 }
 .VPHero::before {
   content: '';
@@ -215,7 +224,14 @@
 }
 
 /* ═══ SIDEBAR ══════════════════════════════════════════════ */
-.VPSidebar { border-right: 2px solid var(--vp-c-border) !important; }
+.VPSidebar {
+  border-right: 2px solid var(--vp-c-border) !important;
+  background-color: var(--vp-sidebar-bg-color) !important;
+}
+.VPSidebarGroup + .VPSidebarGroup {
+  margin-top: 4px !important;
+  padding-top: 12px !important;
+}
 .VPSidebarItem.level-0 > .item > .text {
   font-weight: 700;
   font-size: 0.72rem;
@@ -366,6 +382,16 @@
 .dark .VPButton.alt:hover { box-shadow: 1px 1px 0px rgba(255,255,255,0.15) !important; }
 
 /* ═══ FEATURE CARDS ════════════════════════════════════════ */
+.VPFeatures {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.VPFeatures .container {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
 .VPFeature {
   border: 2px solid #534a61 !important;
   border-radius: 8px !important;
@@ -397,7 +423,20 @@
 .dark .VPFeature .link-text { color: #c6afe9 !important; }
 
 /* ═══ TABLES ═══════════════════════════════════════════════ */
-.vp-doc table { border-collapse: collapse; width: 100%; border: 2px solid var(--vp-c-border); }
+.vp-doc div[class*='language-'] + table,
+.vp-doc p + table,
+.vp-doc table {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: collapse;
+  border: 2px solid var(--vp-c-border);
+}
+.vp-doc .table-container,
+.vp-doc .vp-table {
+  width: 100% !important;
+  max-width: none !important;
+  overflow-x: auto;
+}
 .vp-doc thead tr { background: var(--vp-c-bg-soft); border-bottom: 2px solid #534a61; }
 .dark .vp-doc thead tr { border-bottom-color: #4b425f; }
 .vp-doc th {
@@ -432,9 +471,12 @@ div[class*='language-'] {
   box-shadow: 3px 3px 0px #000000 !important;
 }
 div[class*='language-'] .lang {
-  color: #afe9c6 !important;
+  color: #5a8f6f !important;
   font-family: 'DM Mono', monospace !important;
   font-weight: 500;
+}
+.dark div[class*='language-'] .lang {
+  color: #afe9c6 !important;
 }
 
 /* ═══ CALLOUTS ═════════════════════════════════════════════ */
@@ -472,7 +514,8 @@ div[class*='language-'] .lang {
 /* ═══ FOOTER ═══════════════════════════════════════════════ */
 .VPFooter {
   border-top: 2px solid var(--vp-c-border) !important;
-  padding: 12px 24px !important;
+  padding: 8px 24px 0 !important;
+  margin-bottom: 0 !important;
   text-align: center !important;
 }
 
@@ -495,6 +538,10 @@ div[class*='language-'] .lang {
 .dark .VPDocFooter .pager-link .title { color: #c6afe9 !important; }
 
 /* ═══ TOC ══════════════════════════════════════════════════ */
+.VPDocAside,
+.VPDocAsideOutline {
+  border-left: 2px solid var(--vp-c-border) !important;
+}
 .VPDocOutlineItem.is-active > a { color: #9d86c8 !important; font-weight: 600; }
 .dark .VPDocOutlineItem.is-active > a { color: #c6afe9 !important; }
 
