@@ -7,7 +7,7 @@ hero:
   text: "Computational Workflows"
   tagline: ..isolate, interoperate, and orchestrate computational units and data for interdisciplinary research at scale.. 
   image:
-    src: /logo.png
+    src: /showmehow_logo.svg
     alt: SHOWME.how
   actions:
     - theme: brand

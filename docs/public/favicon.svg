@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
-  <rect width="60" height="60" rx="12" fill="#003366"/>
-  <!-- Blue chevron -->
-  <polyline points="8,14 22,30 8,46" fill="none" stroke="#6BAED6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Pink chevron -->
-  <polyline points="20,14 34,30 20,46" fill="none" stroke="#F4A7B9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Gold chevron -->
-  <polyline points="32,14 46,30 32,46" fill="none" stroke="#F5C842" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
