@@ -5,7 +5,7 @@ export default defineConfig({
   description: 'Isolation · Interoperation · Orchestration — Reusable heterogenous computational workflows.',
   base: '/showmehow/',
   head: [
-    ['link', { rel: 'icon', href: '/showmehow/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'icon', href: '/logo.png', type: 'image/png' }],
     ['meta', { name: 'theme-color', content: '#003366' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
@@ -18,7 +18,10 @@ export default defineConfig({
   appearance: true,  // enables dark/light toggle
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: {
+      light: '/logo_mbd_rgb.png',
+      dark: '/logo_mbd_light.png'
+    },
     siteTitle: 'SHOWME.how',
 
     nav: [

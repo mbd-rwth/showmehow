@@ -6,17 +6,17 @@ hero:
   text: "Reproducible Computational Workflows"
   tagline: A blueprint for heterogeneous model-based engineering workflows built on three pillars — Isolation, Interoperation, and Orchestration.
   image:
-    src: /logo.svg
+    src: /logo.png
     alt: SHOWME.how
   actions:
     - theme: brand
-      text: Get Started 
+      text: Learn More
       link: /guide/introduction
     - theme: alt
       text: Browse Use Cases
       link: /usecases/
     - theme: alt
-      text: GitHub
+      text: Get Started
       link: https://github.com/nicodirkes/showmehow
 
 features:
