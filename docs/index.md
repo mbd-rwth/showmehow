@@ -1,10 +1,11 @@
 ---
 layout: home
+layoutClass: custom-home
 
 hero:
-  name: "SHOWME.how"
-  text: "Reproducible Computational Workflows"
-  tagline: A blueprint for heterogeneous model-based engineering workflows built on three pillars — Isolation, Interoperation, and Orchestration.
+  name: "Reusable"
+  text: "Computational Workflows"
+  tagline: ..isolate, interoperate, and orchestrate computational units and data for interdisciplinary research at scale.. 
   image:
     src: /logo.png
     alt: SHOWME.how

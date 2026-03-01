@@ -399,3 +399,10 @@ div[class*='language-'] .lang {
 
 /* ═══ SELECTION ════════════════════════════════════════════ */
 ::selection { background: rgba(244,167,185,0.35); color: var(--vp-c-text-1); }
+/* ═══ SHUFFLE TEXT ANIMATION ═══════════════════════════════ */
+@keyframes textPulse {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
