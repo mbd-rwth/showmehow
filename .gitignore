@@ -48,3 +48,4 @@ logs/
 
 # MacOS
 *.app
+docs/.vitepress/cache/deps
