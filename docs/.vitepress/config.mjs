@@ -2,7 +2,8 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'SHOWME.how',
-  description: 'Isolation · Interoperation · Orchestration — A blueprint for reproducible, reusable computational workflows.',
+  description: 'Isolation · Interoperation · Orchestration — Reusable heterogenous computational workflows.',
+  base: '/showmehow/',
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['meta', { name: 'theme-color', content: '#003366' }],
@@ -26,7 +27,7 @@ export default defineConfig({
       { text: 'Blog', link: '/blog/' },
       {
         text: 'GitHub',
-        link: 'https://github.com/nicodirkes/showmehow',
+        link: 'https://github.com/thealanjason/showmehow',
         target: '_blank'
       }
     ],
@@ -93,7 +94,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/nicodirkes/showmehow' }
+      { icon: 'github', link: 'https://github.com/thealanjason/showmehow' }
     ],
 
     footer: {
@@ -102,7 +103,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: 'https://github.com/nicodirkes/showmehow/edit/main/docs/:path',
+      pattern: 'https://github.com/thealanjason/showmehow/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     },
 
