@@ -1,5 +1,13 @@
+let animationTimeouts = []
+let isAnimating = false
+
 export function setupShuffleText() {
-  const words = ['Reusable', 'Reproducible', 'Scalable', 'Heterogenous', 'Modular', 'Researcher-friendly']
+  // Clear any existing animation
+  animationTimeouts.forEach(timeout => clearTimeout(timeout))
+  animationTimeouts = []
+  isAnimating = false
+
+  const words = ['Reusable', 'Heterogenous', 'Scalable', 'Modular', 'Researcher-friendly']
   let currentWordIndex = 0
   const typeSpeed = 80 // ms per character
   const deleteSpeed = 50 // ms per character
@@ -9,15 +17,18 @@ export function setupShuffleText() {
     const spans = document.querySelectorAll('.VPHero .name')
     
     if (spans.length === 0) {
-      setTimeout(startShuffle, 100)
+      const timeout = setTimeout(startShuffle, 100)
+      animationTimeouts.push(timeout)
       return
     }
 
     const heroName = Array.from(spans).find(el => el.classList.contains('clip'))
     
-    if (!heroName) {
+    if (!heroName || isAnimating) {
       return
     }
+    
+    isAnimating = true
     
     function typeWord() {
       const word = words[currentWordIndex]
@@ -27,10 +38,12 @@ export function setupShuffleText() {
         if (charIndex < word.length) {
           heroName.textContent = word.substring(0, charIndex + 1)
           charIndex++
-          setTimeout(type, typeSpeed)
+          const timeout = setTimeout(type, typeSpeed)
+          animationTimeouts.push(timeout)
         } else {
           // Word is fully typed, wait then delete
-          setTimeout(deleteWord, delayBetweenWords)
+          const timeout = setTimeout(deleteWord, delayBetweenWords)
+          animationTimeouts.push(timeout)
         }
       }
 
@@ -38,11 +51,13 @@ export function setupShuffleText() {
         if (charIndex > 0) {
           charIndex--
           heroName.textContent = word.substring(0, charIndex) || '\u00A0'
-          setTimeout(deleteWord, deleteSpeed)
+          const timeout = setTimeout(deleteWord, deleteSpeed)
+          animationTimeouts.push(timeout)
         } else {
           // Move to next word
           currentWordIndex = (currentWordIndex + 1) % words.length
-          setTimeout(typeWord, delayBetweenWords)
+          const timeout = setTimeout(typeWord, delayBetweenWords)
+          animationTimeouts.push(timeout)
         }
       }
 

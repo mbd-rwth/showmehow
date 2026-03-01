@@ -5,15 +5,23 @@ import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 import { setupShuffleText } from './composables/useShuffleText'
 
-// Initialize shuffle text on page load
-if (typeof window !== 'undefined') {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupShuffleText)
-  } else {
-    setupShuffleText()
-  }
-}
-
 export default {
-  extends: DefaultTheme
+  extends: DefaultTheme,
+  enhanceApp({ router }) {
+    if (typeof window !== 'undefined') {
+      // Initial setup
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupShuffleText)
+      } else {
+        setupShuffleText()
+      }
+      
+      // Restart animation on route change to home
+      router.onAfterRouteChanged = (to) => {
+        if (to === '/' || to === '/showmehow/') {
+          setupShuffleText()
+        }
+      }
+    }
+  }
 }
