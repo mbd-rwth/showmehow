@@ -39,21 +39,4 @@ features:
     link: /guide/orchestration/overview
     linkText: Orchestration examples 
 
-  - icon: ♻️
-    title: Reuse Research Software
-    details: Run existing tools in their native environment. No language bridges. No suboptimal reimplementations. Full synergy.
-    link: /guide/pillars
-    linkText: Learn the approach 
-
-  - icon: 🔬
-    title: Real-World Use Cases
-    details: Applied to sensitivity analysis of cryospheric models and GP emulator benchmarking in blood-flow simulations.
-    link: /usecases/
-    linkText: Explore use cases 
-
-  - icon: 📖
-    title: Open Source & Growing
-    details: An open-source repository with end-to-end examples, isolation templates, and workflow patterns — continuously expanding.
-    link: https://github.com/nicodirkes/showmehow
-    linkText: Star on GitHub 
 ---
