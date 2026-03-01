@@ -5,7 +5,7 @@ export default defineConfig({
   description: 'Isolation · Interoperation · Orchestration — Reusable heterogenous computational workflows.',
   base: '/showmehow/',
   head: [
-    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'icon', href: '/showmehow/favicon.svg', type: 'image/svg+xml' }],
     ['meta', { name: 'theme-color', content: '#003366' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
