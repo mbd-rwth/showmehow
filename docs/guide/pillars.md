@@ -1,89 +1,47 @@
+---
+title: The Three Pillars
+---
+
 # The Three Pillars
 
-SHOWME.how is built on three composable principles. Together they enable heterogeneous workflows that are reproducible, reusable, and scalable.
+The approach rests on three pillars. Each addresses a distinct class of problems, and each can be adopted on its own. A study might start with Isolation alone and add the other two as it grows; nothing forces you to take all three at once.
 
----
+![Overview of the SHOWME.how approach: Isolation, Interoperation, and Orchestration with representative technologies](/figures/showmehow_concept.svg)
 
-## 📦 Pillar 1: Isolation
+Within each pillar, the approach makes a small number of concrete recommendations. They carry stable identifiers (Iso1 through Orch4) so that use cases, blog posts, and tooling can point at exactly one of them. This page is the map; each identifier links to a page that shows how to apply it.
 
-> *"Run every tool in its native environment."*
+## Isolation
 
-**The challenge:** Different tools have conflicting dependencies. Installing them in a shared environment leads to version conflicts, brittle setups, and "works on my machine" problems.
+Any computational unit can join a study regardless of its programming language, operating system, and dependencies, without interfering with any other unit. Each collaborator develops their unit in its own self-contained environment.
 
-**The solution:** Isolate each computational unit using either:
-- A **package manager** (Conda/Mamba) for Python, R, and multi-language environments
-- A **container** (Docker, Apptainer) for full OS-level isolation
+- [Iso1 >>> Package Management](/guide/isolation/iso1-package-management) — specify each unit's dependencies with conda or mamba and pin them with per-OS, per-architecture lock files.
+- [Iso2 >>> Containerisation](/guide/isolation/iso2-containerisation) — when a package manager is not enough, package the unit and its entire OS layer into a container image, one image per unit.
+- [Iso3 >>> HPC](/guide/isolation/iso3-hpc) — reach Docker-restricted clusters by converting the Docker image to an Apptainer image, keeping a single build definition.
+- [Iso4 >>> Automation](/guide/isolation/iso4-automation) — let CI regenerate lock files and rebuild container images, instead of doing that combinatorial work by hand.
 
-Each unit is self-contained. It runs the same way on a laptop, a server, or an HPC cluster.
+[Isolation overview →](/guide/isolation/overview)
 
-**Key benefit:** Reuse existing research software as-is — no rewrites, no wrappers.
+## Interoperation
 
-→ [Isolation Templates](/guide/isolation/overview)
+Data can flow between computational units regardless of the language each unit is written in or the infrastructure it runs on. Units meet only at their boundaries, and those boundaries use language-agnostic formats and standard protocols.
 
----
+- [Int1 >>> Data Formats](/guide/interoperation/int1-data-formats) — no language-tied formats at unit boundaries; start with CSV or JSON, move to HDF5, netCDF, Zarr, or Parquet as data becomes numerically heavy.
+- [Int2 >>> Location](/guide/interoperation/int2-location) — exchange through the filesystem for as long as you can; switch to S3 or SFTP only when the study spans infrastructures with no shared filesystem.
+- [Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth) — for bulk transfers over a network use Zarr; for high-frequency exchange between live units use an HTTP client-server setup.
 
-## 🔗 Pillar 2: Interoperation
+[Interoperation overview →](/guide/interoperation/overview)
 
-> *"Tools talk through neutral formats, not language bridges."*
+## Orchestration
 
-**The challenge:** A Python step produces data that an R step needs. How do they exchange it without one calling the other?
+The study runs reliably end-to-end, even as units are added, collaborators change, and the infrastructure evolves. A scientific workflow management system takes over scheduling, data movement, and recovery from interruption.
 
-**The solution:** Use **language-agnostic data formats** and **platform-agnostic transfer protocols**:
+- [Orch1 >>> Automation](/guide/orchestration/orch1-automation) — know when a script stops being enough, and express each unit as a contract of inputs, outputs, script, and environment.
+- [Orch2 >>> Scheduling](/guide/orchestration/orch2-scheduling) — let the workflow manager place units on laptops, SLURM clusters, or cloud executors; moving infrastructure becomes a configuration change.
+- [Orch3 >>> Incremental Execution](/guide/orchestration/orch3-incremental-execution) — resume an interrupted study from the last completed unit instead of restarting from scratch.
+- [Orch4 >>> Service Processes](/guide/orchestration/orch4-service-processes) — run a unit as a long-lived server inside a workflow, which Pattern C requires and most workflow tools do not natively expect.
 
-| Category | Examples | Use |
-|---|---|---|
-| Data interchange | JSON, HDF5, Zarr, NetCDF | Store and pass structured data |
-| Data exchange | HTTP, S3, POSIX filesystem | Transfer data between steps |
+[Orchestration overview →](/guide/orchestration/overview)
 
-Each computational unit reads its inputs and writes its outputs in a **defined schema**. The language used to produce or consume that data is irrelevant.
+## Reading the map
 
-**Key benefit:** Mix Python, R, Julia, MATLAB — freely and cleanly.
-
-→ [Interoperation Patterns](/guide/interoperation/overview)
-
----
-
-## 🎼 Pillar 3: Orchestration
-
-> *"A workflow manager owns the graph — not your scripts."*
-
-**The challenge:** Running steps in the right order, in parallel where possible, while handling failures, retries, and data provenance.
-
-**The solution:** Express the workflow as a **directed acyclic graph (DAG)** using a modern workflow manager:
-
-- **[Nextflow](/guide/orchestration/nextflow)** — DSL2, channels, containers native, excellent HPC/cloud support
-- **[Snakemake](/guide/orchestration/snakemake)** — Python-based rules, great for file-centric workflows
-
-The workflow manager handles scheduling, parallelism, and reproducibility. Your scripts stay simple.
-
-**Key benefit:** Scale from laptop to HPC cluster by changing a config flag — not your code.
-
-→ [Orchestration Examples](/guide/orchestration/overview)
-
----
-
-## How They Compose
-
-```
-Input Data
-    │
-    ▼
-┌─────────────────┐        ┌─────────────────┐
-│  Unit A         │        │  Unit B         │
-│  (Python/Conda) │──HDF5──│  (R/Docker)     │
-└─────────────────┘        └─────────────────┘
-         │                          │
-         └────────────┬─────────────┘
-                      ▼
-             Orchestration Layer
-             (Nextflow / Snakemake)
-                      │
-                      ▼
-               Output / Results
-```
-
-Each unit is isolated in its own environment. Data flows through neutral formats. The orchestrator owns the execution graph.
-
-::: info The result
-You get the **combined value** of best-in-class tools from different ecosystems — without the integration tax.
-:::
+If you already know where your study hurts, go straight to the pillar overview pages: each opens with four guiding questions that route you to the right recommendation. If you are still working out what your study needs, the [workflow patterns](/guide/patterns) page is the better entry point.

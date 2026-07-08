@@ -1,57 +1,19 @@
-# Interoperation Overview
+---
+title: Interoperation
+---
 
-## The Challenge
+# Interoperation
 
-Isolated tools can't share memory. Each runs in its own environment. They need a **neutral layer** to exchange data — one that no tool "owns" and any language can read and write.
+The goal of Interoperation is that data can flow between computational units regardless of the programming language each unit uses or the infrastructure it runs on. Units meet only at their boundaries, and if those boundaries use language-agnostic formats and standard protocols, no unit ever needs to know what its neighbour is written in.
 
-## Two Layers of Interoperation
+This pillar is where the approach touches the FAIR principles most directly: interoperability of data is realised here through concrete format and protocol choices at unit boundaries. Four questions identify the right strategy for your study.
 
-```
-┌──────────────┐    Data Format    ┌──────────────┐
-│   Unit A     │ ──────────────── │   Unit B     │
-│  (Python)    │  HDF5 / JSON /   │  (R / Julia) │
-└──────────────┘  Zarr / NetCDF   └──────────────┘
-                       │
-              Transfer Protocol
-              (filesystem / HTTP / S3)
-```
+**What is the nature of the data being exchanged?** Tabular, hierarchical, or multi-dimensional arrays? And is it numerically heavy? The format choice follows from the answer, and [Int1](/guide/interoperation/int1-data-formats) walks through it.
 
-**Layer 1 — Data Interchange Format:** *How is the data structured?*
-Defines the schema, types, and layout of the data.
+**Do all units run locally, or does the study span compute locations?** As long as units share a filesystem, exchange through files and nothing more. When the study spans a laptop and a cloud instance, or two clusters with no shared mount, you need remote storage. [Int2](/guide/interoperation/int2-location) covers both and when to switch.
 
-**Layer 2 — Data Exchange Protocol:** *How does the data move?*
-Defines how Unit A's output becomes Unit B's input.
+**What is the pattern of data exchange?** One handover per unit, or repeated exchanges while units run? High-frequency exchange, the defining trait of [Pattern C](/guide/patterns), is a different problem from bulk handover and is handled in [Int3](/guide/interoperation/int3-bandwidth).
 
-## Format Decision Tree
+**How might the interoperation needs grow?** More data volume pushes you toward binary formats and chunked access ([Int1](/guide/interoperation/int1-data-formats), [Int3](/guide/interoperation/int3-bandwidth)); more heterogeneous units make the language-agnostic boundary rule of [Int1](/guide/interoperation/int1-data-formats) non-negotiable from day one.
 
-```
-Is your data tabular?
-├── Yes → CSV (simple), Parquet (large-scale)
-└── No →
-    Is it hierarchical / multi-dimensional arrays?
-    ├── Yes → HDF5 or Zarr
-    └── No →
-        Is it structured config / metadata?
-        └── Yes → JSON or YAML
-```
-
-## Protocol Decision Tree
-
-```
-Are units on the same machine / shared filesystem?
-├── Yes → POSIX filesystem (just write a file)
-└── No →
-    Is the data large?
-    ├── Yes → S3-compatible object storage
-    └── No → HTTP REST API
-```
-
-::: tip Default recommendation
-**HDF5 + filesystem** covers 80% of engineering workflow data exchange. Start here.
-:::
-
-## Interoperation Sections
-
-- **[Data Interchange Formats →](/guide/interoperation/formats)** — HDF5, JSON, Zarr, and when to use each
-- **[Data Exchange Protocols →](/guide/interoperation/protocols)** — Filesystem, HTTP, S3
-- **[Defining I/O Interfaces →](/guide/interoperation/interfaces)** — Schema contracts between units
+The paper's rule of thumb orders the whole pillar: start with CSV or JSON exchanged through the filesystem. Move to binary formats (HDF5, Zarr, Parquet) as the data becomes primarily floating-point. Switch to remote storage when the study spans separate infrastructures. Adopt an HTTP client-server setup only when units need to exchange data at high frequency during execution. Each step adds capability and complexity, so take a step only when the study actually needs it.

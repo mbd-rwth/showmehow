@@ -1,64 +1,19 @@
-# Orchestration Overview
+---
+title: Orchestration
+---
 
-## Why an Orchestrator?
+# Orchestration
 
-You have isolated units that communicate through neutral formats. Now you need to:
+The goal of Orchestration is that the study runs reliably end-to-end, even as units are added, collaborators change, and the infrastructure underneath it evolves. The mechanism is a scientific workflow management system (SWMS), a tool that reads a description of your units and their dependencies and takes over scheduling, data movement, and recovery from interruption.
 
-- Run them in the **right order**
-- Execute **independent steps in parallel**
-- Handle **failures and retries**
-- Track **data provenance**
-- Scale to **HPC or cloud** without code changes
+This pillar is where the other two come together: the environment each unit declares activates its isolation strategy, and its declared inputs and outputs are the boundaries where interoperation happens. Four questions identify the right orchestration strategy for your study.
 
-Doing this manually with shell scripts is fragile. A **workflow manager** handles all of this declaratively — you describe the graph, it handles the rest.
+**Is the study complex enough for a SWMS at all?** How many units are there, and how tangled are their dependencies? A study with three units that runs once is fine as a script. The threshold, and what adopting a SWMS looks like when you cross it, is [Orch1](/guide/orchestration/orch1-automation).
 
-## The Workflow as a DAG
+**Does the study execute across different infrastructure?** Some units on a laptop, others on an HPC cluster or in the cloud? Then you need executors that speak to each scheduler, and a configuration that keeps unit code out of it. That is [Orch2](/guide/orchestration/orch2-scheduling).
 
-Every SHOWME.how workflow is a **Directed Acyclic Graph (DAG)**:
+**Would restarting from scratch on failure be costly?** If individual units run for hours, or the study executes thousands of them, an interruption must not throw away completed work. How the two major SWMSs track and skip completed units, and where their semantics differ, is [Orch3](/guide/orchestration/orch3-incremental-execution).
 
-```
-          ┌──────────┐
-          │ Data     │
-          │ Setup    │
-          └────┬─────┘
-               │
-          ┌────▼─────┐
-          │ Preproc  │
-          └────┬─────┘
-               │
-    ┌──────────┴──────────┐
-    │                     │
-┌───▼─────┐         ┌────▼─────┐
-│ Model A │         │ Model B  │
-│(Python) │         │   (R)    │
-└───┬─────┘         └────┬─────┘
-    │                     │
-    └──────────┬──────────┘
-               │
-          ┌────▼─────┐
-          │ Benchmark│
-          └──────────┘
-```
+**Does any unit need to run as a long-lived service?** A model server in a [Pattern C](/guide/patterns) loop must stay alive while a client queries it, which breaks the start-run-exit assumption SWMSs make about units. The workarounds and their failure modes are [Orch4](/guide/orchestration/orch4-service-processes).
 
-The orchestrator reads this graph, runs parallel branches concurrently, and ensures each step has its inputs before starting.
-
-## Choose Your Tool
-
-| | **Nextflow** | **Snakemake** |
-|---|---|---|
-| Language | Groovy DSL2 | Python |
-| Style | Data-flow / channels | File-based rules |
-| Containers | Native (Docker, Apptainer) | ✅ |
-| HPC | ✅ Excellent | ✅ Good |
-| Cloud | ✅ AWS, GCP, Azure native | ✅ |
-| Best for | Large pipelines, bioinformatics-style | File-centric, Python-heavy teams |
-
-::: tip Which one?
-If you're new, start with **Nextflow** — its container integration is seamless and it scales to HPC with a single config line. Choose **Snakemake** if your team already knows Python and your workflow is file-centric.
-:::
-
-## Key Concepts
-
-- **[Key Concepts →](/guide/orchestration/concepts)** — DAGs, processes, channels, parallelism
-- **[Nextflow →](/guide/orchestration/nextflow)** — DSL2 patterns used in SHOWME.how
-- **[Snakemake →](/guide/orchestration/snakemake)** — Rule-based equivalent
+Throughout this pillar the guide uses Nextflow and Snakemake as representative SWMSs, because they are widely used, free, and support conda and containers natively. The approach itself is not tied to either; the same decisions apply to any workflow manager you might already have.

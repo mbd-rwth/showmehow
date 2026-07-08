@@ -17,26 +17,23 @@ hero:
       text: Browse Use Cases
       link: /usecases/
     - theme: alt
-      text: Get Started
-      link: https://github.com/nicodirkes/showmehow
+      text: GitHub
+      link: https://github.com/thealanjason/showmehow
 
 features:
-  - icon: 📦
-    title: Isolation
-    details: Encapsulate every computational unit in its native environment using Conda, Mamba, Docker, or Apptainer — no wrappers, no rewrites.
+  - title: Isolation
+    details: Encapsulate every computational unit in its native environment using conda, Docker, or Apptainer. No wrappers, no rewrites.
     link: /guide/isolation/overview
-    linkText: Isolation templates 
+    linkText: How to isolate
 
-  - icon: 🔗
-    title: Interoperation
-    details: Connect tools written in any language via language-agnostic data formats (JSON, HDF5, Zarr) and platform-agnostic protocols (HTTP, S3).
+  - title: Interoperation
+    details: Connect units written in any language through language-agnostic data formats (CSV, HDF5, Zarr) and standard protocols (HTTP, S3).
     link: /guide/interoperation/overview
-    linkText: Interoperation patterns 
+    linkText: How to interoperate
 
-  - icon: 🎼
-    title: Orchestration
-    details: Wire isolated units into robust, graph-based pipelines with Nextflow or Snakemake — scalable from laptop to HPC cluster.
+  - title: Orchestration
+    details: Hand scheduling, data movement, and resumption to a workflow management system such as Nextflow or Snakemake, from laptop to HPC cluster.
     link: /guide/orchestration/overview
-    linkText: Orchestration examples 
+    linkText: How to orchestrate
 
 ---

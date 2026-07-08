@@ -49,3 +49,10 @@ logs/
 # MacOS
 *.app
 docs/.vitepress/cache/deps
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml

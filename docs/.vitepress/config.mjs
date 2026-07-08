@@ -33,41 +33,43 @@ export default defineConfig({
     sidebar: {
       '/guide/': [
         {
-          text: '🚀 Getting Started',
+          text: 'Getting Started',
           items: [
             { text: 'Introduction', link: '/guide/introduction' },
+            { text: 'Workflow Patterns', link: '/guide/patterns' },
             { text: 'The Three Pillars', link: '/guide/pillars' },
-            { text: 'Quickstart', link: '/guide/quickstart' },
           ]
         },
         {
-          text: '📦 Isolation',
+          text: 'Isolation',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/guide/isolation/overview' },
-            { text: 'Conda / Mamba', link: '/guide/isolation/conda' },
-            { text: 'Docker', link: '/guide/isolation/docker' },
-            { text: 'Apptainer / Singularity', link: '/guide/isolation/apptainer' },
+            { text: 'Iso1 >>> Package Management', link: '/guide/isolation/iso1-package-management' },
+            { text: 'Iso2 >>> Containerisation', link: '/guide/isolation/iso2-containerisation' },
+            { text: 'Iso3 >>> HPC', link: '/guide/isolation/iso3-hpc' },
+            { text: 'Iso4 >>> Automation', link: '/guide/isolation/iso4-automation' },
           ]
         },
         {
-          text: '🔗 Interoperation',
+          text: 'Interoperation',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/guide/interoperation/overview' },
-            { text: 'Data Interchange Formats', link: '/guide/interoperation/formats' },
-            { text: 'Data Exchange Protocols', link: '/guide/interoperation/protocols' },
-            { text: 'Defining I/O Interfaces', link: '/guide/interoperation/interfaces' },
+            { text: 'Int1 >>> Data Formats', link: '/guide/interoperation/int1-data-formats' },
+            { text: 'Int2 >>> Location', link: '/guide/interoperation/int2-location' },
+            { text: 'Int3 >>> Bandwidth', link: '/guide/interoperation/int3-bandwidth' },
           ]
         },
         {
-          text: '🎼 Orchestration',
+          text: 'Orchestration',
           collapsed: false,
           items: [
             { text: 'Overview', link: '/guide/orchestration/overview' },
-            { text: 'Key Concepts', link: '/guide/orchestration/concepts' },
-            { text: 'Nextflow', link: '/guide/orchestration/nextflow' },
-            { text: 'Snakemake', link: '/guide/orchestration/snakemake' },
+            { text: 'Orch1 >>> Automation', link: '/guide/orchestration/orch1-automation' },
+            { text: 'Orch2 >>> Scheduling', link: '/guide/orchestration/orch2-scheduling' },
+            { text: 'Orch3 >>> Incremental Execution', link: '/guide/orchestration/orch3-incremental-execution' },
+            { text: 'Orch4 >>> Service Processes', link: '/guide/orchestration/orch4-service-processes' },
           ]
         },
       ],

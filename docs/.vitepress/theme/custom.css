@@ -562,3 +562,13 @@ div[class*='language-'] .lang {
   100% { opacity: 1; }
 }
 
+
+/* ═══ GUIDE FIGURES (paper SVGs, dark mode via CSS only) ═══ */
+.vp-doc img[src*="/figures/"] {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+}
+.dark .vp-doc img[src*="/figures/"] {
+  filter: invert(0.94) hue-rotate(180deg);
+}

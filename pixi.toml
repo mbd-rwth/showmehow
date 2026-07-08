@@ -1,0 +1,15 @@
+[workspace]
+authors = ["Alan Correa <correa@mbd.rwth-aachen.de>"]
+channels = ["conda-forge"]
+name = "showmehow"
+platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64", "win-64"]
+version = "0.1.0"
+
+[activation]
+env = { PATH = "$PIXI_PROJECT_ROOT/node_modules/.bin:$PATH" }
+
+[tasks]
+setup = { cmd = "npm ci", description = "Install npm dev tools from lockfile (run once after pixi install)" }
+
+[dependencies]
+nodejs = ">=20.19.0,<22"
