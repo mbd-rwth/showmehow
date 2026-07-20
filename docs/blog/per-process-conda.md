@@ -63,6 +63,6 @@ Per-process environments take longer to set up initially — Conda resolves each
 
 ## Result
 
-Our workflows now follow the SHOWME.how principle strictly: each unit declares its environment alongside its code. Adding or updating a unit never touches another unit's environment. The `per_process_env` branch in the GP emulator use case demonstrates this pattern end-to-end.
+Our workflows now follow the SHOWME.how principle strictly: each unit declares its environment alongside its code. Adding or updating a unit never touches another unit's environment. The GP emulator benchmarking use case demonstrates this pattern end-to-end.
 
-→ [See it in the GP Emulator use case](/usecases/gp-emulators)
+→ [See it in the GPE benchmarking use case](/usecases/gpe-benchmarking)

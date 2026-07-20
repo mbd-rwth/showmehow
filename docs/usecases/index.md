@@ -1,48 +1,35 @@
 # Use Cases
 
-SHOWME.how has been applied to real engineering and scientific workflows. Each use case is a complete, runnable example in the open-source repository.
+SHOWME.how has been applied to three real computational studies, spanning biomedical engineering, geophysical mass flow simulation, and high-dimensional surrogate modelling.
 
-## What Each Use Case Shows
+<div class="usecase-cards">
 
-Every use case demonstrates all three pillars end-to-end:
+<a class="usecase-card" href="/usecases/hemolysis">
 
-| Pillar | What you'll find |
-|---|---|
-| **Isolation** | Environment specs (Conda/Docker) per computational unit |
-| **Interoperation** | Data exchange via HDF5/JSON between language-heterogeneous units |
-| **Orchestration** | A complete Nextflow or Snakemake workflow DAG |
+### Bayesian Calibration of a Hemolysis Model
 
----
+Three collaborators, spread across macOS, Windows, and Linux, calibrate a hemolysis model against experimental measurements. A forward model in Python or Julia is queried by an MCMC unit in an online loop, with the study able to sweep across datasets or fan out across competing model implementations.
 
-## Featured Use Cases
+</a>
 
-### 🧊 Sensitivity Analysis of Phase-Change Models
-*Cryospheric Exploration*
+<a class="usecase-card" href="/usecases/massflow">
 
-High-throughput sensitivity analysis of phase-change models relevant to cryosphere simulations. Involves uncertainty quantification over large parameter spaces.
+### Bayesian Calibration of a Mass Flow Model
 
-→ [View Use Case](/usecases/usecase6)
+Two collaborators calibrate a geophysical mass flow simulator in two stages: a surrogate trained on simulator runs, then MCMC inference against that surrogate, across four units spanning Julia, Python, and R.
 
----
+</a>
 
-### 📈 GP Emulator Benchmarking
-*High-Dimensional Dataset Evaluation*
+<a class="usecase-card" href="/usecases/gpe-benchmarking">
 
-A Nextflow pipeline that benchmarks Gaussian Process emulators across implementations in Python (GPyTorch) and R (RobustGaSP) — run in parallel, exchanging data via HDF5.
+### Benchmarking Gaussian Process Emulators for High-Dimensional Problems
 
-→ [View Use Case](/usecases/gp-emulators)
+A single researcher benchmarks twelve Gaussian process emulator implementations, in Python and R, against five datasets, fanning them out in parallel and aggregating the results, automated in both Nextflow and Snakemake.
 
----
+</a>
+
+</div>
 
 ## Contributing a Use Case
 
-Have you applied SHOWME.how to your own workflow? Contributions are welcome.
-
-A use case should include:
-- A `README.md` describing the scientific context
-- Environment specs (`environment.yml` or `Dockerfile`) for each unit
-- A workflow definition (`main.nf` or `Snakefile`)
-- Sample data or a script to generate it
-- Expected outputs
-
-→ [Open a PR on GitHub](https://github.com/nicodirkes/showmehow)
+Have you applied SHOWME.how to your own workflow? Contributions are welcome. A use case should include a description of the scientific context, the environment specs for each unit, a workflow definition, and enough sample data or a script to reproduce the results. Open a pull request against the study's own repository, then reach out so it can be added here.

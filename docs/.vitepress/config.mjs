@@ -78,8 +78,9 @@ export default defineConfig({
           text: 'Use Cases',
           items: [
             { text: 'Overview', link: '/usecases/' },
-            { text: 'Sensitivity Analysis (Cryosphere)', link: '/usecases/usecase6' },
-            { text: 'GP Emulator Benchmarking', link: '/usecases/gp-emulators' },
+            { text: 'Hemolysis Calibration', link: '/usecases/hemolysis' },
+            { text: 'Mass Flow Calibration', link: '/usecases/massflow' },
+            { text: 'GPE Benchmarking', link: '/usecases/gpe-benchmarking' },
           ]
         }
       ],
