@@ -572,3 +572,74 @@ div[class*='language-'] .lang {
 .dark .vp-doc img[src*="/figures/"] {
   filter: invert(0.94) hue-rotate(180deg);
 }
+
+/* ═══ USE-CASE CARDS (showcase index) ═══════════════════════ */
+.usecase-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.usecase-card {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid #534a61;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 4px 4px 0px #534a61;
+  transition: box-shadow 0.1s, transform 0.1s;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.usecase-card:hover {
+  box-shadow: 2px 2px 0px #534a61;
+  transform: translate(2px, 2px);
+}
+.usecase-card h3 {
+  margin-top: 0 !important;
+  border-bottom: none !important;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: #534a61;
+}
+.usecase-card p:last-child { margin-bottom: 0; }
+.dark .usecase-card {
+  border-color: #4b425f;
+  background: #201d29;
+  box-shadow: 4px 4px 0px #000000;
+}
+.dark .usecase-card:hover {
+  border-color: #c6afe9;
+  box-shadow: 2px 2px 0px #000000;
+}
+.dark .usecase-card h3 { color: #f4f0fa; }
+
+/* ═══ RECOMMENDATION BADGE ROW (showcase pages) ═════════════ */
+.badge-row p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.badge-row a {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--mbd-ink);
+  border-radius: 4px;
+  background: var(--mbd-purple);
+  color: var(--mbd-ink) !important;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+.badge-row a:hover {
+  background: var(--mbd-pink);
+}
+.dark .badge-row a {
+  border-color: var(--vp-c-border);
+  background: var(--vp-c-bg-mute);
+  color: var(--vp-c-brand-1) !important;
+}
+.dark .badge-row a:hover {
+  background: var(--vp-c-bg-soft);
+}
