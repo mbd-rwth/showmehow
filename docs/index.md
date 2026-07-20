@@ -16,9 +16,6 @@ hero:
     - theme: alt
       text: Browse Use Cases
       link: /usecases/
-    - theme: alt
-      text: GitHub
-      link: https://github.com/thealanjason/showmehow
 
 features:
   - title: Isolation
