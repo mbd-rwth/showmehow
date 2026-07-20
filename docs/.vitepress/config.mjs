@@ -97,11 +97,6 @@ export default defineConfig({
     socialLinks: [],
 
 
-    footer: {
-      message: 'Released under the MIT License.',
-      copyright: 'SHOWME.how — Open Science for Engineering'
-    },
-
     editLink: {
       pattern: 'https://github.com/thealanjason/showmehow/edit/main/docs/:path',
       text: 'Edit this page on GitHub'

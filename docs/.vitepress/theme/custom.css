@@ -581,28 +581,37 @@ div[class*='language-'] .lang {
   margin: 2rem 0;
 }
 .usecase-card {
-  display: block;
+  position: relative;
   padding: 1.25rem 1.5rem;
   border: 2px solid #534a61;
   border-radius: 8px;
   background: #ffffff;
   box-shadow: 4px 4px 0px #534a61;
   transition: box-shadow 0.1s, transform 0.1s;
-  text-decoration: none !important;
-  color: inherit !important;
 }
 .usecase-card:hover {
   box-shadow: 2px 2px 0px #534a61;
   transform: translate(2px, 2px);
 }
-.usecase-card h3 {
+.usecase-card h4 {
   margin-top: 0 !important;
   border-bottom: none !important;
   font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #534a61;
 }
 .usecase-card p:last-child { margin-bottom: 0; }
+/* Stretched-link: the trailing "View Use Case" link expands to cover the
+   whole card, so the entire card is clickable via one real, base-aware link. */
+.usecase-card p:last-child a {
+  font-weight: 600;
+}
+.usecase-card p:last-child a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 .dark .usecase-card {
   border-color: #4b425f;
   background: #201d29;
@@ -612,7 +621,7 @@ div[class*='language-'] .lang {
   border-color: #c6afe9;
   box-shadow: 2px 2px 0px #000000;
 }
-.dark .usecase-card h3 { color: #f4f0fa; }
+.dark .usecase-card h4 { color: #f4f0fa; }
 
 /* ═══ RECOMMENDATION BADGE ROW (showcase pages) ═════════════ */
 .badge-row p {
