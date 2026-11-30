@@ -15,7 +15,7 @@ A shared preprocessing unit prepares five datasets, spanning synthetic and real-
 
 ## Patterns
 
-The preprocessed datasets fan out across twelve independent emulator implementations, then fan back in to a single aggregation unit: Pattern B. See [Workflow Patterns](/guide/patterns) for how this pattern composes with the others.
+The preprocessed datasets fan out across twelve independent emulator implementations, then fan back in to a single aggregation unit: [Pattern B](/guide/patterns#pattern-b-fan-out-fan-in-pipeline). See [Pattern composition](/guide/patterns#pattern-composition) for how it combines with the others.
 
 ## Recommendations applied
 

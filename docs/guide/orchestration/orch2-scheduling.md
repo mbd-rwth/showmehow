@@ -44,7 +44,7 @@ snakemake --executor slurm --jobs 50 \
   --default-resources slurm_partition=batch mem_mb=8000 runtime=240
 ```
 
-Per-unit resource needs (cores, memory, GPU, wall time) belong in the contract too, declared per process or rule, so the executor can request the right allocation for each unit rather than one oversized allocation for everything. Both tools also cap concurrency for you: the sweep of a [Pattern A](/guide/patterns) study can declare a thousand tasks while the configuration limits how many run at once, locally by available cores, on a cluster by submitted jobs.
+Per-unit resource needs (cores, memory, GPU, wall time) belong in the contract too, declared per process or rule, so the executor can request the right allocation for each unit rather than one oversized allocation for everything. Both tools also cap concurrency for you: the sweep of a [Pattern A](/guide/patterns#pattern-a-parameter-sweep-pipeline) study can declare a thousand tasks while the configuration limits how many run at once, locally by available cores, on a cluster by submitted jobs.
 
 The portability claim has one honest boundary: it holds for where units run, not automatically for what they run on. A unit that needs a GPU still needs a node that has one, and a containerised unit needs the cluster-side runtime from [Iso3](/guide/isolation/iso3-hpc). The hemolysis use case is the pattern in action: the study moved from laptops to an HPC cluster by switching the executor profile and building Apptainer images, with no changes to unit code.
 

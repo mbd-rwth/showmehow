@@ -422,13 +422,15 @@
   box-shadow: 1px 1px 0px #534a61;
   transform: translate(2px, 2px);
 }
-/* first button in a pair uses the alt (secondary) look; the last one stays brand */
-.vp-doc .diagnosis-pair > .diagnosis-button:first-child a {
+/* first button in a pair, or any button with the "alt" class, uses the secondary (white) look; the last one in a pair stays brand */
+.vp-doc .diagnosis-pair > .diagnosis-button:first-child a,
+.vp-doc .diagnosis-button.alt a {
   background-color: var(--vp-button-alt-bg);
   border-color: var(--vp-button-alt-border);
   color: var(--vp-button-alt-text);
 }
-.vp-doc .diagnosis-pair > .diagnosis-button:first-child a:hover {
+.vp-doc .diagnosis-pair > .diagnosis-button:first-child a:hover,
+.vp-doc .diagnosis-button.alt a:hover {
   background-color: var(--vp-button-alt-hover-bg);
   border-color: var(--vp-button-alt-hover-border);
   color: var(--vp-button-alt-hover-text);

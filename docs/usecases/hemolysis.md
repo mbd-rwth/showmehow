@@ -13,7 +13,7 @@ The study is built from three units. A forward model takes control variables and
 
 ## Patterns
 
-The core of the calibration is Pattern C: the MCMC unit queries the forward model in a tight online loop. Around that core, the same calibration setup can also sweep across a design of experimental datasets (Pattern A), or fan out across competing forward-model implementations for comparison (Pattern B). See [Workflow Patterns](/guide/patterns) for how these compose.
+The core of the calibration is [Pattern C](/guide/patterns#pattern-c-model-based-online-loop): the MCMC unit queries the forward model in a tight online loop. Around that core, the same calibration setup can also sweep across a design of experimental datasets ([Pattern A](/guide/patterns#pattern-a-parameter-sweep-pipeline)), or fan out across competing forward-model implementations for comparison ([Pattern B](/guide/patterns#pattern-b-fan-out-fan-in-pipeline)). See [Pattern composition](/guide/patterns#pattern-composition) for how these combine.
 
 ## Recommendations applied
 

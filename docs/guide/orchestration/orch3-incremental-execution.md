@@ -10,7 +10,7 @@ title: "Orch3 >>> Incremental Execution"
 
 ## When this applies
 
-Whenever restarting from scratch would be expensive: individual units that run for hours, or studies that execute a large number of units, as any serious [Pattern A](/guide/patterns) sweep does. Interruptions are not exceptional on shared infrastructure; wall-time limits, node failures, and a bug in the last unit of the chain all end runs halfway.
+Whenever restarting from scratch would be expensive: individual units that run for hours, or studies that execute a large number of units, as any serious [Pattern A](/guide/patterns#pattern-a-parameter-sweep-pipeline) sweep does. Interruptions are not exceptional on shared infrastructure; wall-time limits, node failures, and a bug in the last unit of the chain all end runs halfway.
 
 ## Why
 

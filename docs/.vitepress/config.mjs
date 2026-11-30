@@ -95,6 +95,8 @@ export default defineConfig({
       ]
     },
 
+    docFooter: { prev: false, next: false },
+
     socialLinks: [],
 
 

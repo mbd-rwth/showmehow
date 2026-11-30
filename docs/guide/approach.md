@@ -19,10 +19,10 @@ The pillars and their strategies can be adopted as and when a computational stud
 
 [Decompose your computational study](/guide/patterns)
 
-First identify computational units, data, and interfaces.
+First identify its patterns, computational units, data, and unit boundaries.
 
 </div>
-<div class="diagnosis-button">
+<div class="diagnosis-button alt">
 
 [Diagnose your computational study](/guide/study-diagnosis)
 

@@ -47,7 +47,7 @@ Check how your tool resumes. Snakemake picks up where it stopped when you run th
 
 ## Does one unit call another repeatedly while both run?
 
-This is the situation of an algorithm querying a model many times, as in Bayesian parameter calibration, which the [workflow patterns](/guide/patterns) page calls Pattern C. Bandwidth becomes the limit when units exchange data at high frequency.
+This is the situation of an algorithm querying a model many times, as in Bayesian parameter calibration, which the workflow patterns page calls [Pattern C](/guide/patterns#pattern-c-model-based-online-loop). Bandwidth becomes the limit when units exchange data at high frequency.
 
 [Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth) recommends an HTTP-based client-server setup: one unit acts as a server that exposes its computation, and the other queries it repeatedly as a client.
 

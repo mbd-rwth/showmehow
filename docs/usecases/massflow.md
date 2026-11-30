@@ -13,7 +13,7 @@ The study spans four units across three language ecosystems. A Latin Hypercube S
 
 ## Patterns
 
-The Latin Hypercube design, forward simulator, and surrogate training unit form Pattern A: many input configurations evaluated and fit into one emulator. The surrogate serving unit and MCMC unit then form Pattern C, an online loop where the MCMC unit queries the surrogate server directly. See [Workflow Patterns](/guide/patterns) for how these compose.
+The Latin Hypercube design, forward simulator, and surrogate training unit form [Pattern A](/guide/patterns#pattern-a-parameter-sweep-pipeline): many input configurations evaluated and fit into one emulator. The surrogate serving unit and MCMC unit then form [Pattern C](/guide/patterns#pattern-c-model-based-online-loop), an online loop where the MCMC unit queries the surrogate server directly. See [Pattern composition](/guide/patterns#pattern-composition) for how these combine.
 
 ## Recommendations applied
 
