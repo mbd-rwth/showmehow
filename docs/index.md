@@ -4,7 +4,7 @@ layoutClass: custom-home
 
 hero:
   name: "Reusable"
-  text: "Computational Workflows"
+  text: "Computational Studies"
   tagline: ..isolate, interoperate, and orchestrate computational units and data for interdisciplinary research at scale.. 
   image:
     src: /showmehow_logo.svg
@@ -12,25 +12,19 @@ hero:
   actions:
     - theme: brand
       text: Learn More
-      link: /guide/introduction
+      link: /guide/approach
     - theme: alt
       text: Browse Use Cases
       link: /usecases/
 
 features:
   - title: Isolation
-    details: Encapsulate every computational unit in its native environment using conda, Docker, or Apptainer. No wrappers, no rewrites.
-    link: /guide/isolation/overview
-    linkText: How to isolate
+    details: Welcomes any computational unit into the study, regardless of its language, operating system or dependencies.
 
   - title: Interoperation
-    details: Connect units written in any language through language-agnostic data formats (CSV, HDF5, Zarr) and standard protocols (HTTP, S3).
-    link: /guide/interoperation/overview
-    linkText: How to interoperate
+    details: Moves data between computational units, regardless of the language they use or where they run.
 
   - title: Orchestration
-    details: Hand scheduling, data movement, and resumption to a workflow management system such as Nextflow or Snakemake, from laptop to HPC cluster.
-    link: /guide/orchestration/overview
-    linkText: How to orchestrate
+    details: Keeps the study running reliably end-to-end, even as computational units, collaborators and infrastructure change.
 
 ---

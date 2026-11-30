@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'SHOWME.how',
-  description: 'Isolation · Interoperation · Orchestration — Reusable heterogenous computational workflows.',
+  description: 'Isolation · Interoperation · Orchestration. Reusable heterogeneous computational studies.',
   base: '/showmehow/',
   head: [
     ['link', { rel: 'icon', href: '/logo.png', type: 'image/png' }],
@@ -25,7 +25,7 @@ export default defineConfig({
     siteTitle: 'SHOWME.how',
 
     nav: [
-      { text: 'Guide', link: '/guide/introduction' },
+      { text: 'Guide', link: '/guide/approach' },
       { text: 'Use Cases', link: '/usecases/' },
       { text: 'Blog', link: '/blog/' }
     ],
@@ -35,8 +35,10 @@ export default defineConfig({
         {
           text: 'Getting Started',
           items: [
-            { text: 'Introduction', link: '/guide/introduction' },
+            { text: 'SHOWME.how Approach', link: '/guide/approach' },
+            { text: 'Strategies', link: '/guide/strategies' },
             { text: 'Workflow Patterns', link: '/guide/patterns' },
+            { text: 'Study Diagnosis', link: '/guide/study-diagnosis' },
           ]
         },
         {

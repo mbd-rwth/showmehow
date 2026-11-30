@@ -4,6 +4,8 @@ title: Interoperation
 
 # Interoperation
 
+Unsure which strategies your study needs? Start with the [Study Diagnosis](/guide/study-diagnosis).
+
 The goal of Interoperation is that data can flow between computational units regardless of the programming language each unit uses or the infrastructure it runs on. Units meet only at their boundaries, and if those boundaries use language-agnostic formats and standard protocols, no unit ever needs to know what its neighbour is written in.
 
 This pillar is where the approach touches the FAIR principles most directly: interoperability of data is realised here through concrete format and protocol choices at unit boundaries. Four questions identify the right strategy for your study.
