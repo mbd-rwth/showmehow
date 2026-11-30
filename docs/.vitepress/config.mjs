@@ -37,7 +37,6 @@ export default defineConfig({
           items: [
             { text: 'Introduction', link: '/guide/introduction' },
             { text: 'Workflow Patterns', link: '/guide/patterns' },
-            { text: 'The Three Pillars', link: '/guide/pillars' },
           ]
         },
         {
@@ -48,7 +47,7 @@ export default defineConfig({
             { text: 'Iso1 >>> Package Management', link: '/guide/isolation/iso1-package-management' },
             { text: 'Iso2 >>> Containerisation', link: '/guide/isolation/iso2-containerisation' },
             { text: 'Iso3 >>> HPC', link: '/guide/isolation/iso3-hpc' },
-            { text: 'Iso4 >>> Automation', link: '/guide/isolation/iso4-automation' },
+            { text: 'Iso4 >>> Build Automation', link: '/guide/isolation/iso4-automation' },
           ]
         },
         {

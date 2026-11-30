@@ -4,20 +4,36 @@ title: Introduction
 
 # Introduction
 
-Computational studies are team efforts. A typical study brings together a domain expert who knows the application and its data, a methods specialist who designs the algorithmic solution, a data scientist who curates and analyses what flows through the study, and a research software engineer who keeps the machinery running. Experience levels span the whole range, from a master's student contributing a single piece of code to a principal investigator steering the study as a whole.
+The diversity of collaborators and their preferred tools in a computational research ecosystem makes computational studies heterogeneous. SHOWME.how is an approach for building studies that stay reproducible and extensible despite that heterogeneity. It rests on three pillars.
 
-Each of these people arrives with their own setup. One works on macOS in Python, another on Windows in R, a third on Linux across several languages. The models they contribute may need to run on a laptop today and on an HPC cluster next month. None of this diversity is a flaw; it is what makes interdisciplinary research work. The trouble is what happens when the pieces meet: environments conflict, data written by one tool cannot be read by another, and a study that ran fine in March quietly breaks by June because a dependency moved on. Most teams patch around these problems case by case, and the patches themselves become the thing that is hard to maintain.
+![Overview of the SHOWME.how approach: Isolation, Interoperation, and Orchestration with representative technologies](/figures/showmehow_concept.svg)
 
-SHOWME.how is an approach for building computational studies that survive this heterogeneity. It rests on three pillars. **Isolation** gives every computational unit its own self-contained environment, so units never interfere with each other. **Interoperation** makes data cross unit boundaries in language-agnostic formats over standard protocols, so no unit cares what language its neighbour speaks. **Orchestration** hands scheduling, data movement, and resumption after failure to a workflow management system, so the study runs end-to-end without a human pushing files around. The pillars are independent: you can adopt one today and add the others as your study grows.
+- **Isolation** lets any computational unit join the study regardless of its language, operating system, or dependencies, because each unit gets its own environment through package management and containerisation.
+- **Interoperation** lets data flow between units regardless of the language they use or where they run, through language-agnostic formats and standard protocols.
+- **Orchestration** keeps the study running reliably end-to-end, even as units, collaborators, and infrastructure change, by handing scheduling, data movement, and checkpointing to a workflow management system.
 
-The full argument for the approach, including the analysis of why heterogeneous studies fail and the evidence from three complete research studies, is in the paper: Alan Correa, V Mithlesh Kumar, Anil Yildiz, and Julia Kowalski, *SHOWME.how: Isolation, Interoperation, and Orchestration for FAIR Computational Research* (in preparation). This website is the paper's practice companion. The paper explains why; the guide you are reading shows how, with the concrete files, commands, and pitfalls that a paper has no room for.
+The pillars are independent: each can be adopted on its own, and the others added as your study grows. Got a heterogeneous computational study? Let's make it reliable together.
 
-![The computational research ecosystem: data, computational units, and human collaborators interacting as parts of one system](/figures/computational_research_ecosystem.svg)
+## Strategies
 
-The figure shows the setting the approach is built for. Data, computational units, and the people operating them form one system, and a workflow only covers part of it. The collaborators themselves are a source of heterogeneity, which is exactly why an approach that only manages software falls short.
+Each pillar contains strategies that tackle specific problems arising in heterogeneous computational studies. Pick the ones your study needs and follow the link to apply them.
 
-## Where to start
+### Isolation
 
-If you have a study in mind, start with the [workflow patterns](/guide/patterns) page. It helps you decompose your study into recurring structures, and each structure points to the recommendations it depends on.
+- [Iso1 >>> Package Management](/guide/isolation/iso1-package-management): specify each unit's dependencies using a language-agnostic, cross-platform package manager, with locks for each platform.
+- [Iso2 >>> Containerisation](/guide/isolation/iso2-containerisation): when a package manager is not enough, package the unit and its entire OS layer into a container image, one image per unit.
+- [Iso3 >>> HPC](/guide/isolation/iso3-hpc): maintain a single Dockerfile as the build definition and convert its Docker image to an Apptainer image for units to also run on compute clusters.
+- [Iso4 >>> Build Automation](/guide/isolation/iso4-automation): employ Continuous Integration (CI) to regenerate lock files and rebuild container images, instead of doing that combinatorial work by hand.
 
-If you first want the map, the [three pillars](/guide/pillars) page lists all eleven recommendations of the approach in one place, each with a link to its own page.
+### Interoperation
+
+- [Int1 >>> Data Formats](/guide/interoperation/int1-data-formats): use language-agnostic formats at unit boundaries, chosen by the shape (tabular, hierarchical, or arrays) and numerical density of the data.
+- [Int2 >>> Location](/guide/interoperation/int2-location): exchange data through a shared filesystem for as long as the study allows, then switch to network protocols.
+- [Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth): when data bandwidth is the study's bottleneck, read bulk data in chunks and connect live units through a client-server setup.
+
+### Orchestration
+
+- [Orch1 >>> Automation](/guide/orchestration/orch1-automation): when a script no longer suffices, hand the study to a workflow management system and declare each unit's inputs, outputs, script, and environment.
+- [Orch2 >>> Scheduling](/guide/orchestration/orch2-scheduling): let the workflow management system decide where and when each unit executes, starting it once its inputs are ready.
+- [Orch3 >>> Incremental Execution](/guide/orchestration/orch3-incremental-execution): rely on checkpointing, so a failed run restarts from the last completed unit instead of from scratch.
+- [Orch4 >>> Service Processes](/guide/orchestration/orch4-service-processes): serve a unit that other units query repeatedly as a long-lived service.

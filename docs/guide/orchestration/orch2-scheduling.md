@@ -6,7 +6,7 @@ title: "Orch2 >>> Scheduling"
 
 # Orch2 >>> Scheduling
 
-> **Recommendation.** Let the workflow management system decide where and how units execute: it resolves the dependency graph before execution and submits each unit to the appropriate executor, whether a local process, a SLURM job, or a cloud backend. Keep placement entirely in configuration, so moving the study to different infrastructure changes no unit code.
+> **Recommendation.** Let the workflow management system decide where, when, and how units execute: it resolves the dependency graph before execution, starts each unit as soon as its declared inputs are ready, and submits it to the appropriate executor, whether a local process, a SLURM job, or a cloud backend. Keep placement entirely in configuration, so moving the study to different infrastructure changes no unit code.
 
 ## When this applies
 

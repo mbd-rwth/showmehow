@@ -42,4 +42,4 @@ Pattern B means several independently developed units side by side, often in dif
 
 Pattern C means high-frequency data exchange between two live units. That calls for a bandwidth-conscious exchange mechanism ([Int3](/guide/interoperation/int3-bandwidth)) and for running a unit as a long-lived service under a workflow manager ([Orch4](/guide/orchestration/orch4-service-processes)), which breaks the assumptions most workflow tools make.
 
-Once you know which recommendations your study touches, the [three pillars](/guide/pillars) page gives you the complete map.
+Once you know which recommendations your study touches, the table on the [introduction](/guide/introduction#strategies) gives you the complete map.

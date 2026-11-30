@@ -6,7 +6,7 @@ title: "Orch3 >>> Incremental Execution"
 
 # Orch3 >>> Incremental Execution
 
-> **Recommendation.** Rely on the workflow management system to track which units have completed successfully and to skip them on rerun, so a failure mid-run restarts from the last completed unit rather than from scratch. Learn the exact resumption semantics of the tool in use; Snakemake and Nextflow differ in ways that cost real compute time when misunderstood.
+> **Recommendation.** Use the checkpointing your workflow management system already provides: it tracks which units have completed successfully and skips them on rerun, so a failure mid-run restarts from the last completed unit rather than from scratch. Learn the exact resumption semantics of the tool in use; Snakemake and Nextflow differ in ways that cost real compute time when misunderstood.
 
 ## When this applies
 
