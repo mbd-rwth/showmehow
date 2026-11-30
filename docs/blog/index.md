@@ -21,4 +21,4 @@ Solved a tricky interoperation problem? Found a better isolation pattern? Added 
 
 We welcome blog contributions — open a PR on GitHub with your post in `docs/blog/`.
 
-→ [Contribute on GitHub](https://github.com/thealanjason/showmehow)
+→ [Contribute on GitHub](https://github.com/mbd-rwth/showmehow)

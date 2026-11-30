@@ -101,7 +101,7 @@ export default defineConfig({
 
 
     editLink: {
-      pattern: 'https://github.com/thealanjason/showmehow/edit/main/docs/:path',
+      pattern: 'https://github.com/mbd-rwth/showmehow/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     },
 
