@@ -4,7 +4,7 @@ title: Isolation
 
 # Isolation
 
-Unsure which strategies your study needs? Start with the [Study Diagnosis](/guide/study-diagnosis).
+Unsure which strategies your computational study needs? Start with the [Strategy Finder](/guide/strategy-finder).
 
 The goal of Isolation is that any computational unit can be integrated into a study regardless of its programming language, operating system, and dependencies, without interfering with any other unit. Each collaborator can then contribute and develop units independently, in an environment that belongs to that unit alone.
 

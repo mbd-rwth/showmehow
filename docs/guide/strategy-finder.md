@@ -1,70 +1,94 @@
 ---
-title: Study Diagnosis
+title: Strategy Finder
 ---
 
-# Study Diagnosis
+# Strategy Finder
 
-Answer each question for your own computational study, from the top. Where the answer is yes, follow the links to the strategies that deal with it. Where it is no, move on.
-
-## Is your computational study heterogeneous?
-
-Your computational study is heterogeneous when it involves more than one of the following:
+Once the structure of your computational study in its current form has been [decomposed](/guide/patterns), identify whether it is heterogeneous. It is if it has, or soon will have, more than one:
 
 - programming language
 - operating system or CPU architecture
-- machine or compute location
+- machine, such as a laptop, a high-performance computing (HPC) cluster, or a cloud instance
 - collaborator
 
-If it involves only one of each, you need less than this site describes. Create one environment with a lock file for your platform, keep the work in git, and run the steps from a plain script. The remaining strategies can wait until your study grows and its requirements change.
+Every computational study, heterogeneous or not, starts the same way. Give each computational unit its own environment. Pin it with one lock file for each operating system and CPU architecture you use. A lock file fixes every package to an exact version. See [Iso1 >>> Package Management](/guide/isolation/iso1-package-management). Keep your code in a git repository.
 
-Long or numerous runs change this whatever your answer. If single units are long-running, or the study executes a large number of units, read [Are you running the steps by hand?](#are-you-running-the-steps-by-hand) and [Does a crash or a change mean rerunning everything?](#does-a-crash-or-a-change-mean-rerunning-everything) as well.
+The questions below help to identify the strategies your computational study needs. Each one says whether it applies to every computational study or only to heterogeneous ones. Skip a question that does not apply to yours. If your answer is yes, adopt the recommended strategy. If your answer is no, skip it for now.
 
-## Does it install and run the same on someone else's machine?
+## Will you run the computational study repeatedly, or does running it by hand slow you down?
 
-Give each unit its own environment, and make that environment reproducible. [Iso1 >>> Package Management](/guide/isolation/iso1-package-management) is the first step: a language-agnostic, cross-platform package manager, with one lock file for each operating system and CPU architecture, so a unit's dependencies can be recreated identically on any matching platform. That is enough for numerically equivalent results across the platforms your collaborators use.
+Applies to: every computational study.
 
-When a lock file is not enough, the next step is [Iso2 >>> Containerisation](/guide/isolation/iso2-containerisation). It applies to units whose dependencies need a complex build system, are not available through the package manager, are legacy software, or exist only on specific operating systems. It also applies when numerical equivalence is not enough and you need a fully controlled environment that pins system libraries and floating-point behaviour as well. A container packages the whole operating system layer. Build one image per unit, so a dependency change in one unit cannot affect another.
+Also answer yes if your computational units need different environments or infrastructure.
 
-Maintaining locks for several platforms, and building images for several CPU architectures, is combinatorial work that does not scale by hand. [Iso4 >>> Build Automation](/guide/isolation/iso4-automation) hands it to continuous integration.
+**Recommendation.** Stop running the computational study from a plain script. Declare each computational unit's inputs, outputs, script, and environment. Hand the computational study to a workflow management system. See [Orch1 >>> Automation](/guide/orchestration/orch1-automation).
 
-## Can every unit read every other unit's output?
+## Does any computational unit need a container?
 
-Write all data at unit boundaries in a language-agnostic format, so that adding a unit in a new language never requires changing an existing one. Keep language-specific files such as pickle, NumPy `.npy`, or Julia `.jld2` away from unit boundaries, because a collaborator working in R or C++ would need a Python or Julia runtime just to read them.
+Applies to: every computational study.
 
-[Int1 >>> Data Formats](/guide/interoperation/int1-data-formats) starts with CSV or JSON, which are portable and fine while the data is not numerically heavy. Once the data is mostly floating-point values, move to a binary format that fits its shape: tabular, hierarchical, or multi-dimensional arrays.
+Answer yes if a computational unit:
 
-## Are you running the steps by hand?
+- needs a complex build system
+- is not available through your package manager
+- is legacy software
+- runs only on specific operating systems
+- must pin system libraries and floating-point behaviour
 
-Ask how many units your study has and how complex their dependencies are. A script is enough while few units and collaborators are involved and the study runs once. Hand the study to a workflow management system when it has to run repeatedly, when its units span different environments or infrastructure, or when moving data and activating environments by hand becomes the bottleneck.
+**Recommendation.** Build one container image for each such computational unit. See [Iso2 >>> Containerisation](/guide/isolation/iso2-containerisation).
 
-[Orch1 >>> Automation](/guide/orchestration/orch1-automation) asks you to declare each unit's inputs, outputs, script, and environment. Workflow managers such as Nextflow and Snakemake read that declaration, and it also lets collaborators understand what a unit expects without reading the code of every other unit.
+## Does an algorithm query a model again and again while both run?
 
-## Does a crash or a change mean rerunning everything?
+Applies to: every computational study.
 
-Restarting from scratch is costly when single units are long-running or when the study executes a large number of units. [Orch3 >>> Incremental Execution](/guide/orchestration/orch3-incremental-execution) relies on the workflow management system to track which units have completed and to skip them on rerun, so a failure restarts from the last completed unit.
+Calibration and optimisation are typical examples. The patterns page calls this [Pattern C](/guide/patterns#pattern-c-model-based-online-loop).
 
-Check how your tool resumes. Snakemake picks up where it stopped when you run the same command again, while Nextflow starts from scratch unless you pass `-resume`.
+**Recommendation.** Run the model as a server and let the algorithm query it as a client. See [Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth). Keep the server alive while the algorithm runs. See [Orch4 >>> Service Processes](/guide/orchestration/orch4-service-processes). Adopt [Orch1 >>> Automation](/guide/orchestration/orch1-automation) first.
 
-## Does one unit call another repeatedly while both run?
+## Would restarting from scratch after a failure be costly?
 
-This is the situation of an algorithm querying a model many times, as in Bayesian parameter calibration, which the workflow patterns page calls [Pattern C](/guide/patterns#pattern-c-model-based-online-loop). Bandwidth becomes the limit when units exchange data at high frequency.
+Applies to: every computational study.
 
-[Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth) recommends an HTTP-based client-server setup: one unit acts as a server that exposes its computation, and the other queries it repeatedly as a client.
+It is costly when single computational units run for a long time, or when the computational study runs a large number of them.
 
-[Orch4 >>> Service Processes](/guide/orchestration/orch4-service-processes) deals with the consequence. The server must stay alive while its client runs, and workflow management systems assume that every unit starts, runs, and exits. Snakemake lets you declare a unit as a service rule. Nextflow has no native support and needs a file-based sentinel. Neither currently restarts a crashed server during a run.
+**Recommendation.** Let the workflow management system skip completed computational units on rerun. See [Orch3 >>> Incremental Execution](/guide/orchestration/orch3-incremental-execution). Adopt [Orch1 >>> Automation](/guide/orchestration/orch1-automation) first.
 
-## Does part of the study run on an HPC cluster or in the cloud?
+## Do computational units in different languages exchange data?
 
-This question applies only when your study uses such infrastructure.
+Applies to: heterogeneous computational studies.
 
-HPC clusters typically restrict Docker for security reasons, which makes Apptainer the container runtime to use there. [Iso3 >>> HPC](/guide/isolation/iso3-hpc) keeps the Dockerfile as the single build definition and converts the Docker image to an Apptainer image as the final step.
+Answer yes if they do, or soon will.
 
-[Orch2 >>> Scheduling](/guide/orchestration/orch2-scheduling) has the workflow management system submit each unit to the right executor, whether a local process, a SLURM job, or a cloud backend, once the unit's declared inputs are available. In most cases, moving the study to different infrastructure then changes only the configuration, not the unit code.
+**Recommendation.** Write all data at computational unit boundaries in a language-agnostic format. See [Int1 >>> Data Formats](/guide/interoperation/int1-data-formats).
 
-## Do your units run on machines with no shared filesystem?
+## Do computational units run on different infrastructure?
 
-This question applies only when your study spans separate infrastructures.
+Applies to: heterogeneous computational studies.
 
-Exchange data through the filesystem for as long as you can. It works on one laptop and across the nodes of an HPC cluster that share a filesystem. Switch to remote storage only when the study spans infrastructures with no shared filesystem between them, such as a laptop and a cloud instance, or two separate HPC systems.
+For example, some run on your laptop and others on an HPC cluster or in the cloud.
 
-[Int2 >>> Location](/guide/interoperation/int2-location) recommends S3-compatible object storage in general, and SFTP when the remote side exposes a filesystem. When large arrays cross the network, [Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth) recommends Zarr over HDF5, because Zarr is designed for chunked access over HTTP and S3.
+**Recommendation.** Let the workflow management system send each computational unit to the right executor. See [Orch2 >>> Scheduling](/guide/orchestration/orch2-scheduling). Adopt [Orch1 >>> Automation](/guide/orchestration/orch1-automation) first.
+
+## Do containerised computational units run on an HPC cluster?
+
+Applies to: heterogeneous computational studies.
+
+HPC clusters typically restrict the container runtime you use on laptops and in the cloud.
+
+**Recommendation.** Use a container runtime fit for HPC, and keep a single build definition. See [Iso3 >>> HPC](/guide/isolation/iso3-hpc).
+
+## Must data move between machines that share no filesystem?
+
+Applies to: heterogeneous computational studies.
+
+For example, a laptop and a cloud instance, or two HPC systems.
+
+**Recommendation.** Move the data through remote storage. See [Int2 >>> Location](/guide/interoperation/int2-location). If large arrays cross the network, use a format specialised for chunked access over a network. See [Int3 >>> Bandwidth](/guide/interoperation/int3-bandwidth).
+
+## Do you rebuild lock files or images by hand for several platforms?
+
+Applies to: heterogeneous computational studies.
+
+This means several operating systems or CPU architectures. Doing it by hand does not scale.
+
+**Recommendation.** Let continuous integration rebuild them on every change. See [Iso4 >>> Build Automation](/guide/isolation/iso4-automation).

@@ -38,7 +38,7 @@ export default defineConfig({
             { text: 'SHOWME.how Approach', link: '/guide/approach' },
             { text: 'Pillars and Strategies', link: '/guide/strategies' },
             { text: 'Workflow Patterns', link: '/guide/patterns' },
-            { text: 'Study Diagnosis', link: '/guide/study-diagnosis' },
+            { text: 'Strategy Finder', link: '/guide/strategy-finder' },
           ]
         },
         {

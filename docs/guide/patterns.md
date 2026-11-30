@@ -4,7 +4,7 @@ title: Workflow Patterns
 
 # Workflow Patterns
 
-Most computational studies, whatever their domain, are built from three recurring structures. Recognising them in your own study is the most useful first step in applying the approach, because the strategies apply to the computational units and data that these structures organise.
+We commonly encounter three recurring structural patterns in computational studies. They describe how computational units and data are coordinated, so the strategies apply to exactly these computational units and data. Recognise them in your own computational study first.
 
 ## Pattern A: parameter sweep pipeline
 
@@ -56,6 +56,6 @@ Such a decomposition allows us to find the right strategies to make our computat
 
 <div class="diagnosis-button alt">
 
-[Diagnose your computational study](/guide/study-diagnosis)
+[Diagnose your computational study](/guide/strategy-finder)
 
 </div>

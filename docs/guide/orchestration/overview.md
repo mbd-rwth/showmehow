@@ -4,7 +4,7 @@ title: Orchestration
 
 # Orchestration
 
-Unsure which strategies your study needs? Start with the [Study Diagnosis](/guide/study-diagnosis).
+Unsure which strategies your computational study needs? Start with the [Strategy Finder](/guide/strategy-finder).
 
 The goal of Orchestration is that the study runs reliably end-to-end, even as units are added, collaborators change, and the infrastructure underneath it evolves. The mechanism is a scientific workflow management system (SWMS), a tool that reads a description of your units and their dependencies and takes over scheduling, data movement, and recovery from interruption.
 
