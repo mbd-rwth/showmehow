@@ -10,7 +10,7 @@ title: "Orch4 >>> Service Processes"
 
 ## When this applies
 
-Exactly when your study contains a [Pattern C](/guide/patterns) occurrence: a model server must stay alive while a client unit queries it repeatedly over the [Int3](/guide/interoperation/int3-bandwidth) channel. If every unit in your study starts, computes, and exits, this recommendation does not apply.
+Exactly when your study contains a [Pattern C](/guide/patterns#pattern-c-model-based-online-loop) occurrence: a model server must stay alive while a client unit queries it repeatedly over the [Int3](/guide/interoperation/int3-bandwidth) channel. If every unit in your study starts, computes, and exits, this recommendation does not apply.
 
 ## Why
 

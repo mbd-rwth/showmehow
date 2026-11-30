@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'SHOWME.how',
-  description: 'Isolation · Interoperation · Orchestration — Reusable heterogenous computational workflows.',
+  description: 'Isolation · Interoperation · Orchestration. Reusable heterogeneous computational studies.',
   base: '/showmehow/',
   head: [
     ['link', { rel: 'icon', href: '/logo.png', type: 'image/png' }],
@@ -25,7 +25,7 @@ export default defineConfig({
     siteTitle: 'SHOWME.how',
 
     nav: [
-      { text: 'Guide', link: '/guide/introduction' },
+      { text: 'Guide', link: '/guide/approach' },
       { text: 'Use Cases', link: '/usecases/' },
       { text: 'Blog', link: '/blog/' }
     ],
@@ -35,9 +35,10 @@ export default defineConfig({
         {
           text: 'Getting Started',
           items: [
-            { text: 'Introduction', link: '/guide/introduction' },
+            { text: 'SHOWME.how Approach', link: '/guide/approach' },
+            { text: 'Pillars and Strategies', link: '/guide/strategies' },
             { text: 'Workflow Patterns', link: '/guide/patterns' },
-            { text: 'The Three Pillars', link: '/guide/pillars' },
+            { text: 'Strategy Finder', link: '/guide/strategy-finder' },
           ]
         },
         {
@@ -48,7 +49,7 @@ export default defineConfig({
             { text: 'Iso1 >>> Package Management', link: '/guide/isolation/iso1-package-management' },
             { text: 'Iso2 >>> Containerisation', link: '/guide/isolation/iso2-containerisation' },
             { text: 'Iso3 >>> HPC', link: '/guide/isolation/iso3-hpc' },
-            { text: 'Iso4 >>> Automation', link: '/guide/isolation/iso4-automation' },
+            { text: 'Iso4 >>> Build Automation', link: '/guide/isolation/iso4-automation' },
           ]
         },
         {
@@ -94,11 +95,13 @@ export default defineConfig({
       ]
     },
 
+    docFooter: { prev: false, next: false },
+
     socialLinks: [],
 
 
     editLink: {
-      pattern: 'https://github.com/thealanjason/showmehow/edit/main/docs/:path',
+      pattern: 'https://github.com/mbd-rwth/showmehow/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     },
 

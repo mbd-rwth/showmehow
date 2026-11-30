@@ -10,7 +10,7 @@ title: "Int3 >>> Bandwidth"
 
 ## When this applies
 
-In two situations. First, when units exchange large volumes of data in bulk across a network, so transfer time starts dominating. Second, when units exchange data at high frequency during execution, which is the defining trait of [Pattern C](/guide/patterns): an algorithm querying a model thousands of times in a loop. If neither applies, we stay with plain files ([Int1](/guide/interoperation/int1-data-formats), [Int2](/guide/interoperation/int2-location)).
+In two situations. First, when units exchange large volumes of data in bulk across a network, so transfer time starts dominating. Second, when units exchange data at high frequency during execution, which is the defining trait of [Pattern C](/guide/patterns#pattern-c-model-based-online-loop): an algorithm querying a model thousands of times in a loop. If neither applies, we stay with plain files ([Int1](/guide/interoperation/int1-data-formats), [Int2](/guide/interoperation/int2-location)).
 
 ## Why
 

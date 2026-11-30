@@ -13,7 +13,7 @@ The study is built from three units. A forward model takes control variables and
 
 ## Patterns
 
-The core of the calibration is Pattern C: the MCMC unit queries the forward model in a tight online loop. Around that core, the same calibration setup can also sweep across a design of experimental datasets (Pattern A), or fan out across competing forward-model implementations for comparison (Pattern B). See [Workflow Patterns](/guide/patterns) for how these compose.
+The core of the calibration is [Pattern C](/guide/patterns#pattern-c-model-based-online-loop): the MCMC unit queries the forward model in a tight online loop. Around that core, the same calibration setup can also sweep across a design of experimental datasets ([Pattern A](/guide/patterns#pattern-a-parameter-sweep-pipeline)), or fan out across competing forward-model implementations for comparison ([Pattern B](/guide/patterns#pattern-b-fan-out-fan-in-pipeline)). See [Pattern composition](/guide/patterns#pattern-composition) for how these combine.
 
 ## Recommendations applied
 
@@ -23,7 +23,7 @@ The core of the calibration is Pattern C: the MCMC unit queries the forward mode
 
 </div>
 
-The Python and forward-model-adjacent units run in their own conda environments (Iso1); the Julia forward model, which conda cannot manage, is containerised with Docker instead (Iso2), and a matching container definition builds the Apptainer image used on HPC (Iso3), so porting the study needs no changes to unit code. Conda lock files and CI automation were added after the study was first assembled (Iso4).
+Units whose dependencies conda can lock run in their own conda environments (Iso1); the Julia forward model and the Python units with pip-only dependencies are containerised with Docker instead (Iso2), and the same images run under Apptainer on HPC (Iso3), so porting the study needs no changes to unit code. Conda lock files and CI automation were added after the study was first assembled (Iso4).
 
 Experimental data is fetched from a remote repository and preprocessed to CSV; MCMC output is written in NetCDF through the ArviZ interface. Both are language-agnostic formats exchanged through the filesystem, so any unit can consume them regardless of the language it's written in (Int1, Int2). The MCMC unit queries the forward model over the UMBridge interface, exchanging data between the two units without any language bridging (Int3).
 

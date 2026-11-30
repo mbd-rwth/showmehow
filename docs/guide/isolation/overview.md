@@ -4,6 +4,8 @@ title: Isolation
 
 # Isolation
 
+Unsure which strategies your computational study needs? Start with the [Strategy Finder](/guide/strategy-finder).
+
 The goal of Isolation is that any computational unit can be integrated into a study regardless of its programming language, operating system, and dependencies, without interfering with any other unit. Each collaborator can then contribute and develop units independently, in an environment that belongs to that unit alone.
 
 The mechanism is encapsulation of each unit's compute environment, through package management, containerisation, or both. How far you need to go depends on the study. Four questions help you find the right level.

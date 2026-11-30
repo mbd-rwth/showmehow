@@ -13,7 +13,7 @@ The study spans four units across three language ecosystems. A Latin Hypercube S
 
 ## Patterns
 
-The Latin Hypercube design, forward simulator, and surrogate training unit form Pattern A: many input configurations evaluated and fit into one emulator. The surrogate serving unit and MCMC unit then form Pattern C, an online loop where the MCMC unit queries the surrogate server directly. See [Workflow Patterns](/guide/patterns) for how these compose.
+The Latin Hypercube design, forward simulator, and surrogate training unit form [Pattern A](/guide/patterns#pattern-a-parameter-sweep-pipeline): many input configurations evaluated and fit into one emulator. The surrogate serving unit and MCMC unit then form [Pattern C](/guide/patterns#pattern-c-model-based-online-loop), an online loop where the MCMC unit queries the surrogate server directly. See [Pattern composition](/guide/patterns#pattern-composition) for how these combine.
 
 ## Recommendations applied
 
@@ -25,7 +25,7 @@ The Latin Hypercube design, forward simulator, and surrogate training unit form 
 
 Each unit is isolated in its own conda environment (Iso1) and additionally containerised with Apptainer for HPC (Iso2, Iso3), so no unit code needs modification to run there.
 
-Latin Hypercube samples and forward-model responses are exchanged as CSV files; MCMC output is written in HDF5. Both are language-agnostic formats exchanged through the filesystem, bridging the Julia, Python, and R units across the pipeline (Int1, Int2). The surrogate unit is itself split into a training sub-process and a serving sub-process, so the emulator need not be retrained on every run; they exchange the trained model as an RDS file. The surrogate server exposes predictions through the UMBridge interface, and the Python MCMC client queries it without any language bridging (Int3).
+Latin Hypercube samples and forward-model responses are exchanged as CSV files; MCMC output is written in NetCDF. Both are language-agnostic formats exchanged through the filesystem, bridging the Julia, Python, and R units across the pipeline (Int1, Int2). The surrogate unit is itself split into a training sub-process and a serving sub-process, so the emulator need not be retrained on every run; they exchange the trained model as an RDS file. The surrogate server exposes predictions through the UMBridge interface, and the Python MCMC client queries it without any language bridging (Int3).
 
 The full workflow is automated in Nextflow (Orch1), which sequences the two stages so MCMC calibration starts only once the surrogate is trained (Orch2), and skips completed simulator runs on rerun, so an interrupted run need not repeat the expensive simulation stage (Orch3). The surrogate server signals readiness by writing its network port to a sentinel file; the MCMC client connects once that file appears (Orch4).
 

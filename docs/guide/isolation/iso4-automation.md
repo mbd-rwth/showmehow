@@ -1,10 +1,10 @@
 ---
 id: Iso4
 pillar: isolation
-title: "Iso4 >>> Automation"
+title: "Iso4 >>> Build Automation"
 ---
 
-# Iso4 >>> Automation
+# Iso4 >>> Build Automation
 
 > **Recommendation.** Automate environment maintenance with continuous integration: regenerate per-OS, per-architecture conda-lock files on every change to an `environment.yml`, and rebuild and publish multi-architecture container images whenever a `Dockerfile` changes. The maintenance burden moves from individual collaborators to one automated pipeline.
 

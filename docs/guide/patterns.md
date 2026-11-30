@@ -4,42 +4,58 @@ title: Workflow Patterns
 
 # Workflow Patterns
 
-Most computational studies, whatever their domain, are built from three recurring structures. Recognising them in your own study is the most useful first step in applying the approach, because each pattern pulls in specific recommendations.
-
-![The three recurring workflow patterns: parameter sweep pipeline, fan-out/fan-in pipeline, and model-based online loop](/figures/workflow_patterns.svg)
+We commonly encounter three recurring structural patterns in computational studies. They describe how computational units and data are coordinated, so the strategies apply to exactly these computational units and data. Recognise them in your own computational study first.
 
 ## Pattern A: parameter sweep pipeline
 
 One computational unit processes many distinct inputs. A generator produces a large set of input configurations (a parameter sweep, varied initial conditions, sampled designs), each configuration is dispatched independently to the same method, and a collector aggregates the outputs into one dataset.
 
-We meet this pattern when training a surrogate model on simulator runs spread across a parameter space, in Monte Carlo uncertainty propagation, and in Sobol sensitivity analysis, where the collected input-output dataset feeds the computation of sensitivity indices.
+Examples:
+
+- Surrogate training: run a simulator on many input configurations to train a surrogate model
+- Monte Carlo uncertainty propagation: derive output statistics from the ensemble
+
+![Pattern A: a generator produces many input configurations, one method processes each, and a collector aggregates the outputs](/figures/workflow_pattern_a.svg)
 
 ## Pattern B: fan-out/fan-in pipeline
 
 Many distinct computational units process the same input. A generator produces one shared input, several method implementations each consume it, and a collector gathers the outputs for comparison. The implementations solve the same problem but differ in mathematical formulation, programming language, or both.
 
-This is the shape of method benchmarking, of ensemble runs with different random seeds, and of inference diagnostics where one set of results fans out to complementary analyses that are gathered into a report.
+Examples:
+
+- Method benchmarking: evaluate competing implementations on a shared input
+- Ensemble runs: vary the random seed to characterise variability or assess convergence
+- Inference diagnostics: fan one set of inference results out to complementary analyses
+
+![Pattern B: a generator passes one shared input to many methods, and a collector gathers their outputs for comparison](/figures/workflow_pattern_b.svg)
 
 ## Pattern C: model-based online loop
 
-A model and an algorithm are coupled at run time as a client-server pair. The algorithm queries the model iteratively until an objective is reached, which means both must be alive at the same time. This is fundamentally different from A and B, where every unit starts, runs once, and exits.
+A model and an algorithm are coupled at run time as a client-server pair. The algorithm queries the model iteratively until an objective is reached, so both must be alive at the same time. This differs from Patterns A and B, where each computational unit starts, runs, and exits.
 
-Optimisation, Bayesian parameter calibration, model selection, optimal experimental design, and data assimilation all follow this pattern.
+Examples:
 
-## Patterns compose
+Optimisation, Bayesian parameter calibration, model selection, optimal experimental design, and data assimilation.
 
-A real study rarely matches exactly one pattern. Patterns nest: the method inside a sweep (Pattern A) or a benchmark (Pattern B) may itself be a model-algorithm loop (Pattern C). A calibration study that sweeps over several experimental datasets is a Pattern A whose method is a Pattern C. A unit may also hide tightly coupled internals, such as an MPI-parallel solver, without changing the pattern around it.
+![Pattern C: a model and an algorithm exchange data in a loop until an objective is reached](/figures/workflow_pattern_c.svg)
 
-So instead of asking "which pattern is my study?", we decompose it level by level: identify the outermost structure, then look inside each unit for further structure. Every pattern occurrence found this way pulls in its own recommendations.
+## Pattern composition
 
-## What each pattern asks for
+In practice, computational studies can combine patterns. A computational unit in one pattern can hold another pattern inside it.
 
-All three patterns need isolated units ([Iso1](/guide/isolation/iso1-package-management) onwards) and language-agnostic data at unit boundaries ([Int1](/guide/interoperation/int1-data-formats)). Beyond that shared baseline, each pattern has a characteristic emphasis.
+For example, when we want to calibrate a model against several experimental datasets, we run one calibration per dataset. That is Pattern A. Each calibration is itself a loop in which an algorithm queries a model until it reaches its objective. That is Pattern C.
 
-Pattern A means many executions of one unit. Automating the sweep ([Orch1](/guide/orchestration/orch1-automation)), scheduling it across available resources ([Orch2](/guide/orchestration/orch2-scheduling)), and not repeating completed runs after an interruption ([Orch3](/guide/orchestration/orch3-incremental-execution)) matter most here.
+## From patterns to strategies
 
-Pattern B means several independently developed units side by side, often in different languages with conflicting dependencies. Per-unit environments ([Iso1](/guide/isolation/iso1-package-management), [Iso2](/guide/isolation/iso2-containerisation)) keep the implementations from interfering, and a shared boundary format ([Int1](/guide/interoperation/int1-data-formats)) lets the collector read every output the same way.
+Decompose your computational study before you choose strategies:
 
-Pattern C means high-frequency data exchange between two live units. That calls for a bandwidth-conscious exchange mechanism ([Int3](/guide/interoperation/int3-bandwidth)) and for running a unit as a long-lived service under a workflow manager ([Orch4](/guide/orchestration/orch4-service-processes)), which breaks the assumptions most workflow tools make.
+1. Find its patterns. Name the outermost pattern, then look inside each computational unit for another one.
+2. List each computational unit, the data it consumes and produces, and the boundaries where data passes between computational units.
 
-Once you know which recommendations your study touches, the [three pillars](/guide/pillars) page gives you the complete map.
+Such a decomposition allows us to find the right strategies to make our computational study reliable. So, which strategies does your computational study need?
+
+<div class="diagnosis-button alt">
+
+[Diagnose your computational study](/guide/strategy-finder)
+
+</div>
