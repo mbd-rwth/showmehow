@@ -25,7 +25,7 @@ The preprocessed datasets fan out across twelve independent emulator implementat
 
 </div>
 
-Each emulator unit runs in its own conda environment with a pinned lock file (Iso1), so adding a new emulator introduces no dependency conflict with any existing one. CI regenerates conda lock files automatically whenever an environment specification changes, and a benchmark run triggers on every push to the main branch, with results uploaded as a GitHub artifact (Iso4).
+Each emulator unit runs in its own conda environment with a pinned lock file (Iso1), so adding a new emulator introduces no dependency conflict with any existing one. CI regenerates conda lock files automatically whenever an environment specification changes, and CI runs a CPU-only benchmark on a toy case for every push and pull request, uploading the results as a GitHub artifact (Iso4).
 
 Data at every unit boundary is HDF5, exchanged through the filesystem, so any emulator reads and writes through the same format regardless of language (Int1, Int2). Unlike the two calibration studies above, no unit here exchanges data over a live client-server connection, so this study doesn't need Int3.
 
