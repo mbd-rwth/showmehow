@@ -1,8 +1,8 @@
 ---
-title: Strategies
+title: Pillars and Strategies
 ---
 
-# Strategies
+# Pillars and Strategies
 
 Each pillar of the SHOWME.how approach contains strategies that tackle specific problems arising in heterogeneous computational studies. Pick the ones your computational study needs and follow the link to apply them.
 

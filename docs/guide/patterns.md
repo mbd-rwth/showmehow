@@ -6,13 +6,13 @@ title: Workflow Patterns
 
 Most computational studies, whatever their domain, are built from three recurring structures. Recognising them in your own study is the most useful first step in applying the approach, because the strategies apply to the computational units and data that these structures organise.
 
-![The three recurring workflow patterns: parameter sweep pipeline, fan-out/fan-in pipeline, and model-based online loop](/figures/workflow_patterns.svg)
-
 ## Pattern A: parameter sweep pipeline
 
 One computational unit processes many distinct inputs. A generator produces a large set of input configurations (a parameter sweep, varied initial conditions, sampled designs), each configuration is dispatched independently to the same method, and a collector aggregates the outputs into one dataset.
 
 We meet this pattern when training a surrogate model on simulator runs spread across a parameter space, in Monte Carlo uncertainty propagation, and in Sobol sensitivity analysis, where the collected input-output dataset feeds the computation of sensitivity indices.
+
+![Pattern A: a generator produces many input configurations, one method processes each, and a collector aggregates the outputs](/figures/workflow_pattern_a.svg)
 
 ## Pattern B: fan-out/fan-in pipeline
 
@@ -20,11 +20,15 @@ Many distinct computational units process the same input. A generator produces o
 
 This is the shape of method benchmarking, of ensemble runs with different random seeds, and of inference diagnostics where one set of results fans out to complementary analyses that are gathered into a report.
 
+![Pattern B: a generator passes one shared input to many methods, and a collector gathers their outputs for comparison](/figures/workflow_pattern_b.svg)
+
 ## Pattern C: model-based online loop
 
 A model and an algorithm are coupled at run time as a client-server pair. The algorithm queries the model iteratively until an objective is reached, which means both must be alive at the same time. This is fundamentally different from A and B, where every unit starts, runs once, and exits.
 
 Optimisation, Bayesian parameter calibration, model selection, optimal experimental design, and data assimilation all follow this pattern.
+
+![Pattern C: a model and an algorithm exchange data in a loop until an objective is reached](/figures/workflow_pattern_c.svg)
 
 ## Patterns compose
 
